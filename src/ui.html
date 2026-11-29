@@ -84,11 +84,15 @@
   .tv-info .juego { font-size: 12px; color: var(--fg); opacity: .85; display: flex; align-items: center; gap: 5px; }
   .tv-info .juego svg { width: 13px; height: 13px; color: var(--acento); }
   .barra-filtros .total { margin-left: auto; font-size: 12px; color: var(--tenue); }
-  .rejilla { flex: 1; padding: 12px 26px 20px; display: grid; gap: 14px; align-content: start;
-             grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
-  .tarjeta-video { background: var(--panel); border: 1px solid var(--borde); border-radius: 8px; padding: 12px;
-                   display: flex; flex-direction: column; gap: 10px; transition: border-color .15s, transform .15s; }
-  .tarjeta-video:hover { border-color: color-mix(in srgb, var(--acento) 55%, var(--borde)); transform: translateY(-1px); }
+  /* lista: una fila por clip, con una franja de color del juego a la izquierda */
+  .rejilla { flex: 1; padding: 4px 26px 20px; display: flex; flex-direction: column; align-content: start; }
+  .tarjeta-video { --juego: transparent; background: transparent; border: 0; border-bottom: 1px solid var(--borde);
+                   border-radius: 0; padding: 10px 12px 10px 14px; display: flex; flex-direction: row; align-items: center;
+                   gap: 16px; box-shadow: inset 3px 0 0 var(--juego); transition: background-color .15s; }
+  .tarjeta-video:hover { background: var(--panel); }
+  .tv-arriba { flex: 1; min-width: 0; align-items: center; }
+  .tarjeta-video .mini { width: 112px; }
+  .tarjeta-video .tv-abajo { flex: none; }
   .tv-arriba { display: flex; gap: 12px; align-items: flex-start; }
   .mini { width: 132px; aspect-ratio: 16/9; border-radius: 6px; background: var(--campo) center/cover no-repeat;
           position: relative; flex: none; overflow: hidden; cursor: pointer; border: 1px solid var(--borde); }
@@ -1345,6 +1349,15 @@ function renombrar(v) {
   $('#dt-no').onclick = cerrar;
   inp.onkeydown = e => { if (e.key === 'Enter') guardarNombre(); else if (e.key === 'Escape') cerrar(); e.stopPropagation(); };
 }
+// color del juego en la lista. Provisional: un tono fijo por nombre de juego.
+// Después: el tono dominante de la miniatura y un color que elija la persona.
+const COLORES_JUEGO = ['#E0505A', '#E8A33D', '#7CC47F', '#6FA8DC', '#B58AD9', '#4FC1B5', '#D98C6A', '#9AA5B1'];
+function colorDeJuego(juego) {
+  if (!juego) return '#5A554C';
+  let h = 0;
+  for (const c of juego) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return COLORES_JUEGO[h % COLORES_JUEGO.length];
+}
 function pintarVideos() {
   const q = $('#buscar').value.trim().toLowerCase();
   pintarJuegos();
@@ -1383,6 +1396,7 @@ function pintarVideos() {
   for (const v of visibles) {
     const t = document.createElement('div');
     t.className = 'tarjeta-video'; t.dataset.clave = v.clave;
+    t.style.setProperty('--juego', colorDeJuego(v.juego));
     t.innerHTML = `
       <div class="tv-arriba">
         <div class="mini ${v.mini ? '' : 'cargando'}"><i class="marca-sel"></i>${v.duracion ? `<span class="dur">${duracion(v.duracion)}</span>` : ''}<div class="jugar">${ICON.jugar}</div></div>
