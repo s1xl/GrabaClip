@@ -621,7 +621,11 @@
 "clips guardados": "клипов сохранено",
 "Detecta kills en Fortnite y Overwatch y guarda el clip solo.": "Замечает убийства в Fortnite и Overwatch и сам сохраняет клип.",
 "No se pudo leer la carpeta de videos, reintentando…": "Не удалось прочитать папку с видео, повторяю…",
-"Otro programa está bloqueando la conexión local de la app; reinicia la PC o revisa tu antivirus": "Другая программа блокирует локальное подключение приложения; перезагрузите ПК или проверьте антивирус"
+"Otro programa está bloqueando la conexión local de la app; reinicia la PC o revisa tu antivirus": "Другая программа блокирует локальное подключение приложения; перезагрузите ПК или проверьте антивирус",
+"Biblioteca": "Библиотека",
+"Juegos": "Игры",
+"Mostrar los clips de este juego": "Показать клипы этой игры",
+"Ocultar los clips de este juego": "Скрыть клипы этой игры"
 },
 "patrones": [
 [

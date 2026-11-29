@@ -85,9 +85,9 @@
   .tv-info .juego svg { width: 13px; height: 13px; color: var(--acento); }
   .barra-filtros .total { margin-left: auto; font-size: 12px; color: var(--tenue); }
   /* lista: una fila por clip, con una franja de color del juego a la izquierda */
-  .rejilla { flex: 1; padding: 4px 26px 20px; display: flex; flex-direction: column; align-content: start; }
-  .tarjeta-video { --juego: transparent; background: transparent; border: 0; border-bottom: 1px solid var(--borde);
-                   border-radius: 0; padding: 10px 12px 10px 14px; display: flex; flex-direction: row; align-items: center;
+  .rejilla { flex: 1; padding: 4px 26px 20px; display: flex; flex-direction: column; align-content: start; gap: 2px; }
+  .tarjeta-video { --juego: transparent; background: transparent; border: 0;
+                   border-radius: 8px; padding: 10px 12px 10px 14px; display: flex; flex-direction: row; align-items: center;
                    gap: 16px; box-shadow: inset 3px 0 0 var(--juego); transition: background-color .15s; }
   .tarjeta-video:hover { background: var(--panel); }
   .tv-arriba { flex: 1; min-width: 0; align-items: center; }
@@ -157,7 +157,7 @@
   .filtro { white-space: nowrap; display: inline-flex; align-items: center; }
   .barra-filtros .total { white-space: nowrap; }
   @media (max-width: 1120px) { .barra-filtros .total { display: none; } .selector select { max-width: 170px; } }
-  @media (max-width: 920px) { .filtro[data-f="fav"] { font-size: 0; padding: 6px 10px; } .filtro[data-f="fav"] .estrella-ic { margin: 0; } }
+  @media (max-width: 920px) { .barra-filtros .filtro[data-f="fav"] { font-size: 0; padding: 6px 10px; } .barra-filtros .filtro[data-f="fav"] .estrella-ic { margin: 0; } }
   .barra-filtros, .barra-seleccion { flex-wrap: wrap; row-gap: 8px; min-width: 0; }
   #v-grab { min-width: 0; }
   @media (max-width: 1120px) { .barra-seleccion .mini-boton { padding: 6px 9px; } #sel-todos { display: none; } }
@@ -574,6 +574,76 @@
   [dir=rtl] .filtro .estrella-ic { margin-right: 0; margin-left: 5px; }
   [dir=rtl] .marca-sel { left: auto; right: 6px; }
   [dir=rtl] .switch, [dir=rtl] .ed-linea, [dir=rtl] .ed-tiempos, [dir=rtl] .st-barras, [dir=rtl] input[type=range] { direction: ltr; }
+
+  /* ---------- panel izquierdo: secciones, filtros y juegos ---------- */
+  header { padding-bottom: 16px; }
+  #panel-izq { width: 228px; flex: none; display: flex; flex-direction: column; min-height: 0;
+               border-right: 1px solid var(--borde); background: color-mix(in srgb, var(--panel) 55%, var(--bg)); }
+  #panel-izq nav { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 14px 12px 12px;
+                   border-bottom: 1px solid var(--borde); }
+  #panel-izq nav button, #panel-izq .filtro, .juego-izq {
+    display: flex; align-items: center; gap: 11px; width: 100%; padding: 8px 12px; border-radius: 6px; border: 0;
+    font-size: 13.5px; font-weight: 600; color: var(--tenue); text-align: left; background: none; position: relative; }
+  #panel-izq nav button svg, #panel-izq .filtro svg { width: 17px; height: 17px; }
+  #panel-izq nav button:hover, #panel-izq .filtro:hover, .juego-izq:hover { color: var(--fg); background: color-mix(in srgb, var(--fg) 6%, transparent); }
+  #panel-izq nav button.activa, #panel-izq .filtro.sel, .juego-izq.sel { color: var(--fg); background: color-mix(in srgb, var(--acento) 14%, transparent); }
+  #panel-izq nav button.activa svg, #panel-izq .filtro.sel svg { color: var(--acento); }
+  #panel-izq .txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #panel-izq nav button.activa::after { display: none; }
+  #panel-izq nav .cuenta { margin: 0; font-size: 12px; }
+  #panel-izq .n, .juego-izq .n { font-size: 12px; font-weight: 600; color: var(--tenue); font-variant-numeric: tabular-nums; }
+  #izq-biblio { flex: 1; min-height: 0; padding: 6px 12px 16px; display: flex; flex-direction: column; gap: 2px; }
+  body:not(.en-grab) #izq-biblio { display: none; }
+  .izq-titulo { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue);
+                padding: 14px 12px 6px; opacity: .8; }
+  .juego-izq .punto { width: 9px; height: 9px; border-radius: 50%; flex: none; margin: 0 4px; }
+  #lista-juegos { display: flex; flex-direction: column; gap: 2px; }
+  @media (max-width: 900px) {
+    #panel-izq { width: 62px; }
+    #panel-izq .txt, #panel-izq .n, #panel-izq .cuenta, .izq-titulo { display: none; }
+    #panel-izq nav button, #panel-izq .filtro, .juego-izq { justify-content: center; padding: 9px 0; }
+    .juego-izq .punto { width: 12px; height: 12px; }
+  }
+  [dir=rtl] #panel-izq { border-right: 0; border-left: 1px solid var(--borde); }
+  [dir=rtl] #panel-izq nav button, [dir=rtl] #panel-izq .filtro, [dir=rtl] .juego-izq { text-align: right; }
+
+  /* ---------- lista: estrella sobre la miniatura, botones que crecen con la ventana, grupos por juego ---------- */
+  .tarjeta-video { --tam: clamp(30px, 2.15vw, 42px); --ico: clamp(16px, 1.15vw, 21px); }
+  .tarjeta-video .mini { width: clamp(112px, 8.2vw, 156px); }
+  .tarjeta-video .tv-abajo { gap: clamp(4px, .45vw, 10px); }
+  .tarjeta-video .accion, .tarjeta-video .accion-tag { width: var(--tam); height: var(--tam); }
+  .tarjeta-video .accion svg, .tarjeta-video .accion-tag svg { width: var(--ico); height: var(--ico); }
+  .tarjeta-video .play { padding: 0 clamp(14px, 1.2vw, 22px); height: var(--tam); font-size: clamp(12px, .8vw, 14.5px); }
+  .tarjeta-video .tv-abajo .pistas { font-size: clamp(12px, .75vw, 14px); flex: none; margin-right: clamp(2px, .4vw, 8px); }
+  .tarjeta-video .tv-abajo .pistas svg { width: calc(var(--ico) - 2px); height: calc(var(--ico) - 2px); }
+  .mini .estrella { position: absolute; left: 6px; top: 6px; margin: 0; z-index: 3; width: 26px; height: 26px;
+                    border-radius: 50%; background: rgba(0, 0, 0, .55); color: #fff; }
+  .mini .estrella:hover { background: rgba(0, 0, 0, .8); color: #fff; }
+  .mini .estrella svg { width: 15px; height: 15px; }
+  .seleccionando .mini .estrella { display: none; }
+  [dir=rtl] .mini .estrella { left: auto; right: 6px; }
+  .grupo-juego { display: flex; align-items: center; gap: 10px; padding: 18px 4px 8px; font-weight: 700; font-size: 15px;
+                 width: 100%; text-align: left; flex: none; }
+  .grupo-juego:hover .nombre-grupo { text-decoration: underline; text-underline-offset: 3px; }
+  .grupo-juego .flecha { width: 16px; height: 16px; color: var(--tenue); transition: transform .15s; }
+  .grupo-juego.cerrado .flecha { transform: rotate(-90deg); }
+  .grupo-juego.cerrado { color: var(--tenue); }
+  [dir=rtl] .grupo-juego { text-align: right; }
+  [dir=rtl] .grupo-juego.cerrado .flecha { transform: rotate(90deg); }
+  .grupo-juego:first-child { padding-top: 6px; }
+  .grupo-juego .punto { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .grupo-juego .n { font-size: 12px; font-weight: 600; color: var(--tenue); }
+  /* las secciones de Ajustes van en el panel izquierdo, debajo de la navegación */
+  #izq-ajustes { flex: 1; min-height: 0; padding: 12px 12px 16px; }
+  body:not(.en-ajustes) #izq-ajustes { display: none; }
+  #panel-izq .lateral { width: auto; padding: 0; border: 0; gap: 2px; }
+  #panel-izq .lateral button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 8px 12px; border-radius: 6px;
+                               font-size: 13.5px; font-weight: 600; color: var(--tenue); box-shadow: none; background: none; }
+  #panel-izq .lateral button svg { width: 17px; height: 17px; }
+  #panel-izq .lateral button:hover { color: var(--fg); background: color-mix(in srgb, var(--fg) 6%, transparent); }
+  #panel-izq .lateral button.activa { color: var(--fg); background: color-mix(in srgb, var(--acento) 14%, transparent); box-shadow: none; }
+  #panel-izq .lateral button.activa svg { color: var(--acento); }
+  @media (max-width: 900px) { #panel-izq .lateral button { font-size: 0; justify-content: center; padding: 9px 0; gap: 0; } }
 </style>
 </head>
 <body>
@@ -591,25 +661,42 @@
       <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.9 1.4-1.8-.3-.8.3-1.7 1.2-1.7H17a4 4 0 0 0 4-4c0-5-4-10.5-9-10.5z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8" r="1.2" fill="currentColor"/></svg>
     </button>
   </div>
-  <nav id="nav">
-    <button data-v="grab" class="activa">Grabaciones<span class="cuenta" id="cuenta"></span></button>
-    <button data-v="stats" data-func="estadisticas">Estadísticas</button>
-    <button data-v="ajustes">Ajustes</button>
-    <button data-v="ayuda">Ayuda</button>
-  </nav>
 </header>
 
 <div id="banner"></div>
 <main>
+  <aside id="panel-izq">
+    <nav id="nav">
+      <button data-v="grab" class="activa"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><span class="txt">Grabaciones</span><span class="cuenta" id="cuenta"></span></button>
+      <button data-v="stats" data-func="estadisticas"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span class="txt">Estadísticas</span></button>
+      <button data-v="ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="txt">Ajustes</span></button>
+      <button data-v="ayuda"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></svg><span class="txt">Ayuda</span></button>
+    </nav>
+    <div id="izq-biblio" class="desliza">
+      <div class="izq-titulo">Biblioteca</div>
+      <button class="filtro sel" data-f="todos"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5M16 4v5"/></svg><span class="txt">Todos</span><span class="n" id="n-todos"></span></button>
+      <button class="filtro" data-f="clip"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="txt">Clips</span><span class="n" id="n-clip"></span></button>
+      <button class="filtro" data-f="grabacion"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg><span class="txt">Grabaciones</span><span class="n" id="n-grabacion"></span></button>
+      <button class="filtro" data-f="captura" data-func="capturas"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span class="txt">Capturas</span><span class="n" id="n-captura"></span></button>
+      <button class="filtro" data-f="fav"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span class="txt">Favoritos</span><span class="n" id="n-fav"></span></button>
+      <div class="izq-titulo">Juegos</div>
+      <div id="lista-juegos"></div>
+    </div>
+    <div id="izq-ajustes" class="desliza">
+      <div class="lateral">
+        <button data-s="video" class="activa"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>Video</button>
+        <button data-s="audio"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Audio</button>
+        <button data-s="teclas"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>Teclas</button>
+        <button data-s="voz" data-func="voz"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Voz</button>
+        <button data-s="general"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>General</button>
+        <button data-s="apariencia"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.9 1.4-1.8-.3-.8.3-1.7 1.2-1.7H17a4 4 0 0 0 4-4c0-5-4-10.5-9-10.5z"/></svg>Apariencia</button>
+      </div>
+    </div>
+  </aside>
   <!-- GRABACIONES -->
   <section class="vista activa" id="v-grab">
     <div class="barra-filtros">
-      <button class="filtro sel" data-f="todos">Todos</button>
-      <button class="filtro" data-f="clip">Clips</button>
-      <button class="filtro" data-f="grabacion">Grabaciones</button>
-      <button class="filtro" data-f="captura" data-func="capturas">Capturas</button>
-      <button class="filtro" data-f="fav" title="Favoritos"><svg class="estrella-ic" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Favoritos</button>
-      <div class="selector" title="Filtrar por juego o app">
+      <div class="selector oculto" title="Filtrar por juego o app">
         <svg class="ic-izq" viewBox="0 0 24 24"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6L2 15a3 3 0 0 0 5.3 2l1.6-2h6.2l1.6 2A3 3 0 0 0 22 15l-.7-6.4A4 4 0 0 0 17.3 5z"/></svg>
         <select id="sel-juego"><option value="*">Todos los juegos</option></select>
         <svg class="ic-der" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
@@ -623,7 +710,7 @@
         <svg class="ic-izq" viewBox="0 0 24 24"><path d="M3 6h13M3 12h9M3 18h5M17 10l4-4-4-4M21 6h-4"/></svg>
         <select id="sel-orden">
           <option value="nuevo">Más nuevos</option><option value="viejo">Más viejos</option>
-          <option value="peso">Más pesados</option><option value="largo">Más largos</option><option value="nombre">Nombre</option>
+          <option value="peso">Más pesados</option><option value="largo">Más largos</option><option value="juego">Por juego</option><option value="nombre">Nombre</option>
         </select>
         <svg class="ic-der" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
       </div>
@@ -646,14 +733,6 @@
 
   <!-- AJUSTES -->
   <section class="vista" id="v-ajustes">
-    <div class="lateral">
-      <button data-s="video" class="activa"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>Video</button>
-      <button data-s="audio"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Audio</button>
-      <button data-s="teclas"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>Teclas</button>
-      <button data-s="voz" data-func="voz"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Voz</button>
-      <button data-s="general"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>General</button>
-      <button data-s="apariencia"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.9 1.4-1.8-.3-.8.3-1.7 1.2-1.7H17a4 4 0 0 0 4-4c0-5-4-10.5-9-10.5z"/></svg>Apariencia</button>
-    </div>
     <div class="contenido desliza">
       <div class="seccion activa" id="s-video">
         <h2>Video</h2>
@@ -1172,6 +1251,8 @@ const ICON = {
 
 /* ---------- navegacion ---------- */
 function irA(v) {
+  document.body.classList.toggle('en-grab', v === 'grab');
+  document.body.classList.toggle('en-ajustes', v === 'ajustes');
   $$('#nav button').forEach(b => b.classList.toggle('activa', b.dataset.v === v));
   $$('.vista').forEach(s => s.classList.toggle('activa', s.id === 'v-' + v));
   if (v === 'grab') cargarVideos();
@@ -1231,6 +1312,7 @@ async function cargarVideos() {
   pintarVideos();
 }
 let limiteVideos = 48, ultimaLista = [];
+const gruposCerrados = new Set((() => { try { return JSON.parse(localStorage.getItem('grupos_cerrados')) || []; } catch (e) { return []; } })());
 // vista previa sin sonido al dejar el mouse sobre la miniatura
 let vistaTimer = null;
 function prepararVistaPrevia(mini, v) {
@@ -1361,14 +1443,19 @@ function colorDeJuego(juego) {
 function pintarVideos() {
   const q = $('#buscar').value.trim().toLowerCase();
   pintarJuegos();
+  pintarPanelIzq();
   pintarEtiquetasFiltro();
   const lista = videos.filter(v => (filtro === 'todos' || (filtro === 'fav' ? v.fav : v.tipo === filtro)) && (juegoSel === '*' || v.juego === juegoSel) &&
     (etiquetaSel === '*' || (v.etiquetas || []).includes(etiquetaSel)) &&
     (!q || v.nombre.toLowerCase().includes(q) || (v.juego || '').toLowerCase().includes(q) ||
      (v.etiquetas || []).some(e => e.toLowerCase().includes(q))));
   const orden = $('#sel-orden').value;
+  const nJuego = {};  // los juegos con más clips van primero, como en el panel izquierdo
+  for (const v of videos) nJuego[v.juego] = (nJuego[v.juego] || 0) + 1;
   const cmp = {nuevo: (a, b) => b.fecha - a.fecha, viejo: (a, b) => a.fecha - b.fecha, peso: (a, b) => b.tamano - a.tamano,
-               largo: (a, b) => (b.duracion || 0) - (a.duracion || 0), nombre: (a, b) => a.nombre.localeCompare(b.nombre, 'es', {numeric: true})}[orden];
+               largo: (a, b) => (b.duracion || 0) - (a.duracion || 0),
+               juego: (a, b) => (!a.juego) - (!b.juego) || (nJuego[b.juego] || 0) - (nJuego[a.juego] || 0) ||
+                                (a.juego || '').localeCompare(b.juego || '') || b.fecha - a.fecha, nombre: (a, b) => a.nombre.localeCompare(b.nombre, 'es', {numeric: true})}[orden];
   if (cmp) lista.sort(cmp);
   ultimaLista = lista;
   pintarSel();
@@ -1385,15 +1472,42 @@ function pintarVideos() {
     return;
   }
   // se pintan de a poco: con cientos de clips la ventana usaría mucha memoria
-  const visibles = lista.slice(0, limiteVideos);
-  if (lista.length > limiteVideos) {
+  const porJuego = orden === 'juego', cuantos = {};
+  if (porJuego) for (const v of lista) cuantos[v.juego || ''] = (cuantos[v.juego || ''] || 0) + 1;
+  // con "Por juego" cada grupo se puede cerrar: sus clips no se pintan ni cuentan para "Mostrar más"
+  const abiertos = porJuego ? lista.filter(v => !gruposCerrados.has(v.juego || '')) : lista;
+  const visibles = new Set(abiertos.slice(0, limiteVideos));
+  if (abiertos.length > limiteVideos) {
     const b = document.createElement('button');
     b.className = 'mini-boton mas-videos';
-    b.textContent = `Mostrar más (${lista.length - limiteVideos} restantes)`;
+    b.textContent = `Mostrar más (${abiertos.length - limiteVideos} restantes)`;
     b.onclick = () => { limiteVideos += 48; pintarVideos(); };
     setTimeout(() => r.append(b));
   }
-  for (const v of visibles) {
+  let grupo = null, pintados = 0;
+  for (const v of lista) {
+    if (abiertos.length > limiteVideos && pintados >= visibles.size) break;  // el resto, con "Mostrar más"
+    if (porJuego && (v.juego || '') !== grupo) {
+      grupo = v.juego || '';
+      const cerrado = gruposCerrados.has(grupo);
+      const g = document.createElement('button');
+      g.className = 'grupo-juego' + (cerrado ? ' cerrado' : '');
+      g.title = cerrado ? tr('Mostrar los clips de este juego') : tr('Ocultar los clips de este juego');
+      g.innerHTML = '<i class="punto"></i><span class="nombre-grupo" translate="no"></span><span class="n"></span>' +
+                    '<svg class="flecha" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
+      g.querySelector('.punto').style.background = colorDeJuego(grupo);
+      g.querySelector('.nombre-grupo').textContent = grupo || tr('Sin clasificar');
+      g.querySelector('.n').textContent = cuantos[grupo];
+      const este = grupo;
+      g.onclick = () => {
+        gruposCerrados.has(este) ? gruposCerrados.delete(este) : gruposCerrados.add(este);
+        try { localStorage.setItem('grupos_cerrados', JSON.stringify([...gruposCerrados])); } catch (e) {}
+        pintarVideos();
+      };
+      r.append(g);
+    }
+    if (!visibles.has(v)) continue;
+    pintados++;
     const t = document.createElement('div');
     t.className = 'tarjeta-video'; t.dataset.clave = v.clave;
     t.style.setProperty('--juego', colorDeJuego(v.juego));
@@ -1422,7 +1536,9 @@ function pintarVideos() {
     t.querySelector('.nombre').textContent = v.nombre;
     t.querySelector('.nombre').title = v.nombre + ' (clic para renombrar)';
     t.querySelector('.nombre').onclick = () => renombrar(v);
-    t.querySelector('.estrella').onclick = async () => {
+    t.querySelector('.mini').append(t.querySelector('.estrella'));  // la estrella va sobre la miniatura
+    t.querySelector('.estrella').onclick = async ev => {
+      ev.stopPropagation();
       const r = await api('alternar_favorito', v.ruta);
       if (r === null) return;
       v.fav = r; pintarVideos();
@@ -1547,6 +1663,35 @@ function pintarJuegos() {
     sel.append(o);
   }
   sel.value = juegoSel;
+}
+// panel izquierdo: cuántos hay de cada tipo y la lista de juegos con su color
+function pintarPanelIzq() {
+  const n = {todos: videos.length, clip: 0, grabacion: 0, captura: 0, fav: 0};
+  const cuenta = {};
+  for (const v of videos) {
+    n[v.tipo] = (n[v.tipo] || 0) + 1;
+    if (v.fav) n.fav++;
+    cuenta[v.juego || ''] = (cuenta[v.juego || ''] || 0) + 1;
+  }
+  for (const k in n) { const e = $('#n-' + k); if (e) e.textContent = n[k] || ''; }
+  const caja = $('#lista-juegos');
+  const juegos = Object.keys(cuenta).sort((a, b) => (a === '') - (b === '') || cuenta[b] - cuenta[a] || a.localeCompare(b));
+  const firma = juegoSel + '#' + juegos.map(j => j + cuenta[j]).join('|');
+  if (caja.dataset.firma === firma) return;
+  caja.dataset.firma = firma;
+  caja.innerHTML = '';
+  const fila = (valor, nombre, num, color) => {
+    const b = document.createElement('button');
+    b.className = 'juego-izq' + (juegoSel === valor ? ' sel' : '');
+    b.title = nombre;
+    b.innerHTML = `<i class="punto"></i><span class="txt" translate="no"></span><span class="n">${num}</span>`;
+    b.querySelector('.punto').style.background = color;
+    b.querySelector('.txt').textContent = nombre;
+    b.onclick = () => { juegoSel = valor; pintarCarpeta(carpetaActual); pintarVideos(); };
+    caja.append(b);
+  };
+  fila('*', tr('Todos los juegos'), videos.length, 'var(--tenue)');
+  for (const j of juegos) fila(j, j || tr('Sin clasificar'), cuenta[j], colorDeJuego(j));
 }
 $('#sel-juego').onchange = e => {
   juegoSel = e.target.value;
@@ -2839,6 +2984,7 @@ async function iniciar() {
   cargarVentanas();
   preguntarPerfil();
 }
+document.body.classList.add('en-grab');
 if (window.pywebview && window.pywebview.api) iniciar();
 else window.addEventListener('pywebviewready', iniciar);
 </script>
